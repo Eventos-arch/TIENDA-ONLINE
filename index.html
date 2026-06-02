@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Eventos Golden Lion | Santos Leonel Escobar</title>
+    <title>Eventos Golden Lion | Tienda Oficial de Servicios de Élite</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap');
 
         :root {
             --gold: #D4AF37;
@@ -36,26 +36,27 @@
 
         .btn-gold {
             background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             color: black;
         }
 
         .btn-gold:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.4);
         }
 
         .card-service {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(212, 175, 55, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.08);
             backdrop-filter: blur(10px);
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .card-service:hover {
             border-color: var(--gold);
-            transform: translateY(-10px);
-            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
         }
 
         .nav-link::after {
@@ -84,8 +85,8 @@
             justify-content: center;
             align-items: center;
             font-size: 30px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-            z-index: 1000;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            z-index: 90;
             transition: all 0.3s ease;
         }
 
@@ -94,13 +95,13 @@
         }
 
         header {
-            background: rgba(18, 18, 18, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            background: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.12);
         }
 
         .hero-overlay {
-            background: linear-gradient(to bottom, rgba(18,18,18,0.4) 0%, rgba(18,18,18,1) 100%);
+            background: linear-gradient(to bottom, rgba(18,18,18,0.3) 0%, rgba(18,18,18,0.9) 70%, rgba(18,18,18,1) 100%);
         }
 
         /* FAQ Accordion Styles */
@@ -129,19 +130,20 @@
             padding-bottom: 1.5rem;
         }
 
-        /* Mobile Menu */
-        #mobile-menu {
-            transition: all 0.3s ease-in-out;
-            transform: translateY(-100%);
-            opacity: 0;
+        /* Cart Drawer Style */
+        .cart-drawer {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        #mobile-menu.active {
-            transform: translateY(0);
-            opacity: 1;
+
+        /* Category Pill Active State */
+        .category-pill.active {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+            color: black;
+            border-color: transparent;
         }
     </style>
 </head>
-<body>
+<body class="overflow-x-hidden">
 
     <!-- WhatsApp Float -->
     <a href="https://wa.me/59172625808" target="_blank" class="whatsapp-float" aria-label="Contactar por WhatsApp">
@@ -149,66 +151,160 @@
     </a>
 
     <!-- Navbar -->
-    <header class="fixed w-full z-[100]">
+    <header class="fixed w-full z-[80] transition-all duration-300">
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
             <div class="text-2xl font-elegant font-bold tracking-wider">
-                <span class="text-white">GOLDEN</span><span class="text-[#D4AF37]"> LION</span>
+                <a href="#inicio" class="hover:opacity-90">
+                    <span class="text-white">GOLDEN</span><span class="text-[#D4AF37]"> LION</span>
+                </a>
             </div>
             
             <!-- Desktop Nav -->
             <div class="hidden md:flex space-x-8 items-center">
                 <a href="#inicio" class="nav-link text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">Inicio</a>
-                <a href="#servicios" class="nav-link text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">Servicios</a>
+                <a href="#catalogo" class="nav-link text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">Catálogo de Servicios</a>
                 <a href="#sobre-mi" class="nav-link text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">Sobre Santos</a>
                 <a href="#ayuda" class="nav-link text-sm uppercase tracking-widest text-gray-300 hover:text-white transition-colors">Ayuda</a>
-                <a href="#contacto" class="btn-gold px-6 py-2 rounded-full font-bold text-xs uppercase shadow-lg">Contáctanos</a>
+                
+                <!-- Cart Trigger Button Desktop -->
+                <button onclick="toggleCart(true)" class="relative p-2 text-gray-300 hover:text-gold transition-colors focus:outline-none" aria-label="Abrir carrito">
+                    <i class="fas fa-shopping-bag text-xl"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full scale-0 transition-transform duration-300">0</span>
+                </button>
+
+                <a href="#contacto" class="btn-gold px-6 py-2 rounded-full font-bold text-xs uppercase shadow-lg">Contacto Directo</a>
             </div>
 
             <!-- Mobile Toggle -->
-            <button id="menu-toggle" class="md:hidden text-gold text-2xl">
-                <i class="fas fa-bars"></i>
-            </button>
+            <div class="flex items-center space-x-4 md:hidden">
+                <!-- Cart Trigger Button Mobile -->
+                <button onclick="toggleCart(true)" class="relative p-2 text-gold focus:outline-none" aria-label="Abrir carrito">
+                    <i class="fas fa-shopping-bag text-2xl"></i>
+                    <span id="cart-badge-mobile" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full scale-0 transition-transform duration-300">0</span>
+                </button>
+                <button id="menu-toggle" class="text-gold text-2xl focus:outline-none" aria-label="Abrir menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </nav>
 
         <!-- Mobile Menu Overlay -->
-        <div id="mobile-menu" class="fixed inset-0 bg-black/95 flex flex-col items-center justify-center space-y-8 md:hidden pointer-events-none">
-            <a href="#inicio" class="mobile-nav-item text-2xl font-elegant">Inicio</a>
-            <a href="#servicios" class="mobile-nav-item text-2xl font-elegant">Servicios</a>
-            <a href="#sobre-mi" class="mobile-nav-item text-2xl font-elegant">Sobre Santos</a>
-            <a href="#ayuda" class="mobile-nav-item text-2xl font-elegant">Ayuda</a>
-            <a href="#contacto" class="btn-gold px-8 py-3 rounded-full font-bold uppercase">Contáctanos</a>
-            <button id="close-menu" class="absolute top-6 right-6 text-3xl text-gold">&times;</button>
+        <div id="mobile-menu" class="fixed inset-0 bg-black/95 flex flex-col items-center justify-center space-y-8 md:hidden pointer-events-none transition-all duration-300 opacity-0 -translate-y-10 z-[90]">
+            <a href="#inicio" class="mobile-nav-item text-2xl font-elegant hover:text-gold transition-colors">Inicio</a>
+            <a href="#catalogo" class="mobile-nav-item text-2xl font-elegant hover:text-gold transition-colors">Catálogo de Servicios</a>
+            <a href="#sobre-mi" class="mobile-nav-item text-2xl font-elegant hover:text-gold transition-colors">Sobre Santos</a>
+            <a href="#ayuda" class="mobile-nav-item text-2xl font-elegant hover:text-gold transition-colors">Ayuda</a>
+            <a href="#contacto" class="btn-gold px-8 py-3 rounded-full font-bold uppercase text-sm">Escríbenos</a>
+            <button id="close-menu" class="absolute top-6 right-6 text-3xl text-gold focus:outline-none">&times;</button>
         </div>
     </header>
+
+    <!-- Shopping Cart Drawer (Sidebar) -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleCart(false)"></div>
+    <div id="cart-drawer" class="fixed right-0 top-0 h-full w-full sm:w-[480px] bg-zinc-950 border-l border-gold/15 z-[110] transform translate-x-full cart-drawer flex flex-col shadow-2xl">
+        <!-- Header -->
+        <div class="p-6 border-b border-gold/15 flex justify-between items-center bg-zinc-900">
+            <h3 class="text-xl font-elegant font-bold text-gold flex items-center gap-3">
+                <i class="fas fa-shopping-bag"></i> Mi Solicitud de Reserva
+            </h3>
+            <button onclick="toggleCart(false)" class="text-gray-400 hover:text-white text-2xl focus:outline-none">&times;</button>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Se llena dinámicamente con JS -->
+            <div class="text-center py-12 text-gray-500">
+                <i class="fas fa-shopping-basket text-4xl mb-4 text-gold/30"></i>
+                <p>Tu carrito de cotizaciones está vacío.</p>
+                <p class="text-sm mt-2 text-gray-600">Añade servicios de nuestro catálogo.</p>
+            </div>
+        </div>
+
+        <!-- Checkout Form & Summary -->
+        <div id="cart-footer" class="p-6 border-t border-gold/15 bg-zinc-900 space-y-4 hidden">
+            <!-- Totales -->
+            <div class="flex justify-between items-center text-lg font-semibold border-b border-white/5 pb-4">
+                <span>Inversión Estimada:</span>
+                <span class="text-gold text-2xl" id="cart-total">0 Bs.</span>
+            </div>
+
+            <!-- Formulario del Cliente para WhatsApp Context -->
+            <div class="space-y-3">
+                <p class="text-xs text-gold/80 uppercase tracking-widest font-bold"><i class="fas fa-calendar-alt mr-1"></i> Detalles para la Cotización</p>
+                <div>
+                    <input type="text" id="cart-client-name" placeholder="Tu Nombre Completo" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-gold transition-all">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="date" id="cart-event-date" required class="bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-gold transition-all text-gray-300">
+                    <input type="text" id="cart-client-phone" placeholder="Celular / Teléfono" required class="bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-gold transition-all">
+                </div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="pt-2 space-y-2">
+                <button onclick="checkoutWhatsApp()" class="w-full btn-gold py-4 rounded-xl font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 shadow-lg shadow-gold/10">
+                    <span>Confirmar Pedido por WhatsApp</span>
+                    <i class="fab fa-whatsapp text-lg"></i>
+                </button>
+                <button onclick="clearCart()" class="w-full text-center text-xs text-gray-500 hover:text-red-400 py-1 transition-colors">
+                    <i class="fas fa-trash-alt mr-1"></i> Vaciar Carrito de Cotización
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Hero Section -->
     <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0 z-0">
             <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
                  alt="Fondo de Eventos de Lujo" 
-                 class="w-full h-full object-cover opacity-40 scale-105 transition-transform duration-[10s] hover:scale-100">
+                 class="w-full h-full object-cover opacity-35 scale-105 transition-transform duration-[10s] hover:scale-100">
             <div class="absolute inset-0 hero-overlay"></div>
         </div>
         
         <div class="container mx-auto px-6 relative z-10 text-center">
             <div class="inline-block border-l border-r border-gold px-4 mb-6">
-                <h2 class="text-gold-light text-sm md:text-lg tracking-[0.5em] font-light uppercase">Organización de Élite</h2>
+                <h2 class="text-gold-light text-sm md:text-lg tracking-[0.5em] font-light uppercase">Producción Audiovisual Exclusiva</h2>
             </div>
             <h1 class="text-5xl md:text-8xl font-elegant mb-6 leading-tight">
                 Eventos <br>
                 <span class="gold-gradient">Golden Lion</span>
             </h1>
             <p class="max-w-2xl mx-auto text-gray-300 text-lg md:text-xl mb-10 font-light">
-                Llevamos la comunicación y el espectáculo a otro nivel. Sonido profesional, iluminación robótica y atención de clase mundial.
+                Sonido profesional de alta gama, iluminación robótica inteligente y atención de clase mundial en Santa Cruz.
             </p>
             <div class="flex flex-col sm:flex-row justify-center gap-6">
-                <a href="#contacto" class="btn-gold px-12 py-4 rounded-full font-bold uppercase tracking-widest text-sm shadow-xl">Reserva tu fecha</a>
-                <a href="#servicios" class="border border-gold/50 px-12 py-4 rounded-full text-gold font-bold uppercase tracking-widest text-sm hover:bg-gold hover:text-black transition-all">Ver Servicios</a>
+                <a href="#catalogo" class="btn-gold px-12 py-4 rounded-full font-bold uppercase tracking-widest text-sm shadow-xl">Ver Catálogo de Servicios</a>
+                <a href="#sobre-mi" class="border border-gold/50 px-12 py-4 rounded-full text-gold font-bold uppercase tracking-widest text-sm hover:bg-gold hover:text-black transition-all">Santos Escobar</a>
             </div>
         </div>
 
         <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
             <i class="fas fa-chevron-down text-gold text-xl"></i>
+        </div>
+    </section>
+
+    <!-- E-Commerce Service Catalog Section -->
+    <section id="catalogo" class="py-24 relative bg-zinc-950/70">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-gold text-xs tracking-[0.5em] font-bold block mb-4 uppercase">Catálogo de Reserva</span>
+                <h3 class="text-4xl md:text-5xl font-elegant mb-6">Arma tu Paquete de Eventos</h3>
+                <p class="text-gray-400 max-w-2xl mx-auto">Selecciona los componentes, amplificación y personal que requieres. Agrega al carrito y gestiona tu cotización directa.</p>
+                
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap justify-center gap-3 mt-8">
+                    <button onclick="filterCategory('todos')" class="category-pill active px-6 py-2 rounded-full border border-gold/20 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:border-gold">Todos</button>
+                    <button onclick="filterCategory('sonido')" class="category-pill px-6 py-2 rounded-full border border-gold/20 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:border-gold">Sonido & Amplificación</button>
+                    <button onclick="filterCategory('iluminacion')" class="category-pill px-6 py-2 rounded-full border border-gold/20 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:border-gold">Iluminación Inteligente</button>
+                    <button onclick="filterCategory('personal')" class="category-pill px-6 py-2 rounded-full border border-gold/20 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:border-gold">Staff & Maestría</button>
+                </div>
+            </div>
+
+            <!-- Grid Items Container -->
+            <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+                <!-- Generado por JavaScript dinámicamente -->
+            </div>
         </div>
     </section>
 
@@ -253,50 +349,10 @@
                     </div>
 
                     <div class="flex space-x-6">
-                         <a href="#" class="text-gray-500 hover:text-gold text-2xl transition-colors"><i class="fab fa-facebook"></i></a>
-                         <a href="#" class="text-gray-500 hover:text-gold text-2xl transition-colors"><i class="fab fa-instagram"></i></a>
-                         <a href="#" class="text-gray-500 hover:text-gold text-2xl transition-colors"><i class="fab fa-youtube"></i></a>
+                         <a href="https://facebook.com/EventosGoldenLion" target="_blank" class="text-gray-500 hover:text-gold text-2xl transition-colors"><i class="fab fa-facebook"></i></a>
+                         <a href="https://instagram.com/EventosGoldenLion" target="_blank" class="text-gray-500 hover:text-gold text-2xl transition-colors"><i class="fab fa-instagram"></i></a>
+                         <a href="https://youtube.com/EventosGoldenLion" target="_blank" class="text-gray-500 hover:text-gold text-2xl transition-colors"><i class="fab fa-youtube"></i></a>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services -->
-    <section id="servicios" class="py-24 relative">
-        <div class="container mx-auto px-6 text-center">
-            <span class="text-gold text-xs tracking-[0.5em] font-bold block mb-4 uppercase">Nuestros Servicios</span>
-            <h3 class="text-4xl md:text-5xl font-elegant mb-16">Excelencia en Cada Detalle</h3>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-                <div class="card-service p-10 rounded-3xl group">
-                    <div class="w-20 h-20 bg-gold/10 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:bg-gold/20 transition-colors">
-                        <i class="fas fa-volume-up text-4xl text-gold"></i>
-                    </div>
-                    <h4 class="text-2xl font-bold mb-4 font-elegant">Sonido Profesional</h4>
-                    <p class="text-gray-400 leading-relaxed">
-                        Sistemas de audio de alta fidelidad procesado digitalmente para una claridad absoluta en cualquier entorno.
-                    </p>
-                </div>
-
-                <div class="card-service p-10 rounded-3xl group">
-                    <div class="w-20 h-20 bg-gold/10 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:bg-gold/20 transition-colors">
-                        <i class="fas fa-lightbulb text-4xl text-gold"></i>
-                    </div>
-                    <h4 class="text-2xl font-bold mb-4 font-elegant">Iluminación Robótica</h4>
-                    <p class="text-gray-400 leading-relaxed">
-                        Diseño de ambientes con cabezales móviles, efectos láser y estructuras rítmicas sincronizadas.
-                    </p>
-                </div>
-
-                <div class="card-service p-10 rounded-3xl group">
-                    <div class="w-20 h-20 bg-gold/10 rounded-2xl flex items-center justify-center mx-auto mb-8 group-hover:bg-gold/20 transition-colors">
-                        <i class="fas fa-user-tie text-4xl text-gold"></i>
-                    </div>
-                    <h4 class="text-2xl font-bold mb-4 font-elegant">Staff de Garzones</h4>
-                    <p class="text-gray-400 leading-relaxed">
-                        Personal uniformado bajo estrictos protocolos de etiqueta para una atención fluida y profesional.
-                    </p>
                 </div>
             </div>
         </div>
@@ -320,7 +376,7 @@
                         </button>
                         <div class="faq-content">
                             <p class="text-gray-400 leading-relaxed">
-                                Para garantizar la disponibilidad de nuestros equipos y personal, recomendamos realizar la reserva con un mínimo de 2 a 3 meses de anticipación, especialmente para eventos de gran magnitud o en temporadas altas.
+                                Para garantizar la disponibilidad de nuestros equipos de amplificación y el staff especializado, recomendamos realizar la reserva de tu fecha con un mínimo de 2 a 3 meses de anticipación, especialmente para fines de semana en temporada alta.
                             </p>
                         </div>
                     </div>
@@ -328,11 +384,11 @@
                     <!-- FAQ 2 -->
                     <div class="faq-item">
                         <button class="faq-button w-full text-left py-6 text-xl font-elegant hover:text-gold transition-colors focus:outline-none">
-                            ¿Tienen cobertura fuera de Santa Cruz?
+                            ¿Tienen cobertura fuera de Santa Cruz de la Sierra?
                         </button>
                         <div class="faq-content">
                             <p class="text-gray-400 leading-relaxed">
-                                Sí, realizamos coberturas a nivel nacional. El presupuesto variará dependiendo de la logística de transporte y viáticos del personal técnico según la ubicación del evento.
+                                Sí, realizamos coberturas completas a nivel nacional y provincial. El presupuesto variará dependiendo de la logística de transporte de los equipos e instalación técnica.
                             </p>
                         </div>
                     </div>
@@ -340,11 +396,11 @@
                     <!-- FAQ 3 -->
                     <div class="faq-item">
                         <button class="faq-button w-full text-left py-6 text-xl font-elegant hover:text-gold transition-colors focus:outline-none">
-                            ¿Ofrecen paquetes personalizados?
+                            ¿Cómo funciona el proceso de pago e inicio?
                         </button>
                         <div class="faq-content">
                             <p class="text-gray-400 leading-relaxed">
-                                Absolutamente. Entendemos que cada evento es único. Podemos ajustar el rider técnico de sonido e iluminación, así como la cantidad de personal de servicio, según sus necesidades específicas y presupuesto.
+                                Solicitamos un anticipo del 50% para congelar y formalizar la fecha elegida en el calendario, y el 50% restante es cancelado el mismo día de la instalación previa del evento.
                             </p>
                         </div>
                     </div>
@@ -352,28 +408,28 @@
                     <!-- FAQ 4 -->
                     <div class="faq-item">
                         <button class="faq-button w-full text-left py-6 text-xl font-elegant hover:text-gold transition-colors focus:outline-none">
-                            ¿Cómo se realiza el proceso de pago?
+                            ¿Los precios de la tienda son definitivos?
                         </button>
                         <div class="faq-content">
                             <p class="text-gray-400 leading-relaxed">
-                                Generalmente solicitamos un anticipo del 50% para la reserva de la fecha y el saldo restante debe ser cancelado 48 horas antes de la ejecución del evento.
+                                Son precios de base estimados para la configuración estándar. Ofrecemos cotización directa y descuentos especiales si compras paquetes integrados que incluyan amplificación, luces y garzones juntos.
                             </p>
                         </div>
                     </div>
                 </div>
 
                 <div class="mt-12 p-8 bg-gold/5 border border-gold/20 rounded-2xl text-center">
-                    <p class="text-lg mb-6 italic">¿Aún tienes dudas? Nuestro equipo está listo para asesorarte.</p>
+                    <p class="text-lg mb-6 italic">¿Tienes requerimientos técnicos específicos?</p>
                     <a href="https://wa.me/59172625808" target="_blank" class="inline-flex items-center space-x-3 text-gold font-bold hover:underline">
                         <i class="fab fa-whatsapp text-2xl"></i>
-                        <span>Chatea con un asesor ahora</span>
+                        <span>Conversar directamente con Santos Escobar</span>
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact & Location Section -->
     <section id="contacto" class="py-24 bg-gradient-to-b from-dark to-black">
         <div class="container mx-auto px-6">
             <div class="max-w-5xl mx-auto bg-zinc-900/80 p-8 md:p-16 rounded-[2.5rem] border border-gold/10 shadow-2xl relative overflow-hidden">
@@ -381,14 +437,14 @@
                 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
                     <div>
-                        <h3 class="text-4xl font-elegant mb-6">Planifica tu Evento</h3>
+                        <h3 class="text-4xl font-elegant mb-6">Oficina Central</h3>
                         <p class="text-gray-400 mb-10 text-lg">
-                            Estamos listos para hacer realidad tu visión. Contáctanos para recibir una propuesta personalizada.
+                            Visítanos en nuestras oficinas para coordinar los planos de montaje de tu evento y la selección de la música.
                         </p>
                         
                         <div class="space-y-8">
                             <div class="flex items-center space-x-6">
-                                <div class="bg-gold/10 text-gold w-12 h-12 rounded-full flex items-center justify-center text-xl">
+                                <div class="bg-gold/10 text-gold w-12 h-12 rounded-full flex items-center justify-center text-xl flex-shrink-0">
                                     <i class="fas fa-phone-alt"></i>
                                 </div>
                                 <div>
@@ -398,43 +454,44 @@
                             </div>
                             
                             <div class="flex items-center space-x-6">
-                                <div class="bg-gold/10 text-gold w-12 h-12 rounded-full flex items-center justify-center text-xl">
+                                <div class="bg-gold/10 text-gold w-12 h-12 rounded-full flex items-center justify-center text-xl flex-shrink-0">
                                     <i class="fas fa-map-marker-alt"></i>
                                 </div>
                                 <div>
                                     <p class="text-xs text-gray-500 uppercase tracking-widest font-bold">Ubicación</p>
-                                    <p class="text-xl">Santa Cruz, Bolivia</p>
+                                    <p class="text-xl">Av. Santos Dumont, 8vo Anillo.<br>Santa Cruz, Bolivia</p>
                                 </div>
                             </div>
                         </div>
                         
                         <div class="mt-12">
-                            <p class="text-xs text-gray-500 uppercase tracking-widest font-bold mb-6">Síguenos en redes</p>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest font-bold mb-6">Nuestras Plataformas</p>
                             <div class="flex gap-4">
-                                <a href="https://facebook.com/EventosGoldenLion" target="_blank" class="w-12 h-12 border border-gold/20 rounded-xl flex items-center justify-center hover:bg-gold hover:text-black hover:border-gold transition-all duration-300"><i class="fab fa-facebook-f"></i></a>
-                                <a href="https://tiktok.com/@Eventos_Golden_Lion" target="_blank" class="w-12 h-12 border border-gold/20 rounded-xl flex items-center justify-center hover:bg-gold hover:text-black hover:border-gold transition-all duration-300"><i class="fab fa-tiktok"></i></a>
-                                <a href="https://instagram.com/EventosGoldenLion" target="_blank" class="w-12 h-12 border border-gold/20 rounded-xl flex items-center justify-center hover:bg-gold hover:text-black hover:border-gold transition-all duration-300"><i class="fab fa-instagram"></i></a>
-                                <a href="https://youtube.com/EventosGoldenLion" target="_blank" class="w-12 h-12 border border-gold/20 rounded-xl flex items-center justify-center hover:bg-gold hover:text-black hover:border-gold transition-all duration-300"><i class="fab fa-youtube"></i></a>
+                                <a href="https://facebook.com/EventosGoldenLion" target="_blank" class="w-12 h-12 border border-gold/20 rounded-xl flex items-center justify-center hover:bg-gold hover:text-black hover:border-gold transition-all duration-300" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                <a href="https://tiktok.com/@Eventos_Golden_Lion" target="_blank" class="w-12 h-12 border border-gold/20 rounded-xl flex items-center justify-center hover:bg-gold hover:text-black hover:border-gold transition-all duration-300" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                                <a href="https://instagram.com/EventosGoldenLion" target="_blank" class="w-12 h-12 border border-gold/20 rounded-xl flex items-center justify-center hover:bg-gold hover:text-black hover:border-gold transition-all duration-300" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="https://youtube.com/EventosGoldenLion" target="_blank" class="w-12 h-12 border border-gold/20 rounded-xl flex items-center justify-center hover:bg-gold hover:text-black hover:border-gold transition-all duration-300" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                             </div>
                         </div>
                     </div>
                     
                     <div class="bg-black/40 p-8 rounded-3xl border border-white/5">
+                        <h4 class="text-xl font-elegant mb-6 text-gold">Consulta de Disponibilidad rápida</h4>
                         <form id="contactForm" class="space-y-6">
                             <div>
-                                <label class="block text-xs uppercase tracking-widest text-gray-500 font-bold mb-2">Tu Nombre Completo</label>
-                                <input type="text" id="name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all" placeholder="Ej. Juan Pérez">
+                                <label class="block text-xs uppercase tracking-widest text-gray-500 font-bold mb-2">Tu Nombre</label>
+                                <input type="text" id="name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all text-white" placeholder="Ej. Juan Pérez">
                             </div>
                             <div>
                                 <label class="block text-xs uppercase tracking-widest text-gray-500 font-bold mb-2">Correo Electrónico</label>
-                                <input type="email" id="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all" placeholder="email@ejemplo.com">
+                                <input type="email" id="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all text-white" placeholder="email@ejemplo.com">
                             </div>
                             <div>
-                                <label class="block text-xs uppercase tracking-widest text-gray-500 font-bold mb-2">Cuéntanos sobre tu evento</label>
-                                <textarea id="message" required rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all" placeholder="Tipo de evento, fecha, número de invitados..."></textarea>
+                                <label class="block text-xs uppercase tracking-widest text-gray-500 font-bold mb-2">Mensaje o Requerimientos Especiales</label>
+                                <textarea id="message" required rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-all text-white" placeholder="Dinos qué necesitas para tu evento especial..."></textarea>
                             </div>
                             <button type="submit" class="w-full btn-gold py-5 rounded-xl font-bold uppercase tracking-[0.2em] shadow-lg shadow-gold/20 flex items-center justify-center space-x-2">
-                                <span>Enviar a WhatsApp</span>
+                                <span>Enviar Consulta Directa</span>
                                 <i class="fab fa-whatsapp text-xl"></i>
                             </button>
                         </form>
@@ -445,73 +502,301 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-16 border-t border-white/5">
+    <footer class="py-16 border-t border-white/5 bg-zinc-950">
         <div class="container mx-auto px-6 text-center">
             <div class="text-3xl font-elegant font-bold mb-6">
                 <span class="text-white">GOLDEN</span><span class="text-[#D4AF37]"> LION</span>
             </div>
             <p class="text-gray-500 text-sm max-w-md mx-auto mb-8">
-                Liderando la industria de eventos con profesionalismo y elegancia en cada servicio.
+                Liderando la industria de eventos con profesionalismo, equipamiento tecnológico de vanguardia y elegancia absoluta.
             </p>
-            <div class="flex justify-center space-x-8 text-xs uppercase tracking-[0.3em] text-gray-400 mb-12">
+            <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-[0.3em] text-gray-400 mb-12">
                 <a href="#inicio" class="hover:text-gold transition-colors">Inicio</a>
-                <a href="#servicios" class="hover:text-gold transition-colors">Servicios</a>
+                <a href="#catalogo" class="hover:text-gold transition-colors">Catálogo</a>
+                <a href="#sobre-mi" class="hover:text-gold transition-colors">Sobre Santos</a>
                 <a href="#ayuda" class="hover:text-gold transition-colors">Ayuda</a>
                 <a href="#contacto" class="hover:text-gold transition-colors">Contacto</a>
             </div>
             <div class="pt-8 border-t border-white/5">
                 <p class="text-gray-600 text-xs">
-                    &copy; 2024 Eventos Golden Lion. <br class="md:hidden">
+                    &copy; 2026 Eventos Golden Lion. <br class="md:hidden">
                     Dirección General: <span class="text-gold/80">Santos Leonel Escobar Ferrufino</span>.
                 </p>
             </div>
         </div>
     </footer>
 
+    <!-- JavaScript - Logic of the Application -->
     <script>
-        // Menu Toggle Logic
-        const menuToggle = document.getElementById('menu-toggle');
-        const closeMenu = document.getElementById('close-menu');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const navItems = document.querySelectorAll('.mobile-nav-item');
+        // Catalog Services Array
+        const services = [
+            {
+                id: 1,
+                name: "Servicio de Amplificación Completo",
+                category: "sonido",
+                price: 2500,
+                desc: "Equipos JBL de alta definición acústica procesado digitalmente. Consolas digitales de última generación y micrófonos Shure para todo tipo de recinto.",
+                img: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                name: "Iluminación Profesional para Eventos",
+                category: "iluminacion",
+                price: 1800,
+                desc: "Efectos robóticos móviles rítmicos, reflectores LED decorativos perimetrales, iluminación láser 3D de alta definición y máquinas de humo controlado.",
+                img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                name: "Sistemas de Sonido Premium Line Array",
+                category: "sonido",
+                price: 3500,
+                desc: "Sistemas aéreos de óptima cobertura acústica lineal, ideales para bodas masivas, pasarelas de modas y conciertos en espacios abiertos.",
+                img: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                name: "DJ y Animación de Audio en Vivo",
+                category: "personal",
+                price: 1200,
+                desc: "Servicio de DJ Profesional con repertorio ilimitado de alta calidad, transiciones impecables y animación interactiva adaptada al protocolo.",
+                img: "https://images.unsplash.com/photo-1516873240891-4bf014598ab4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                name: "Staff de Garzones Uniformados",
+                category: "personal",
+                price: 800,
+                desc: "Servicio coordinado con 4 garzones impecablemente uniformados bajo normas de etiqueta y atención premium para banquetes y brindis.",
+                img: "https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                name: "Maestría de Ceremonias (Santos Leonel)",
+                category: "personal",
+                price: 1500,
+                desc: "Conducción estricta y dinámica a cargo de Santos Leonel Escobar. Voces oficiales, modulación óptima y diseño del guión del evento.",
+                img: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            }
+        ];
 
-        function toggleMenu() {
-            mobileMenu.classList.toggle('active');
-            mobileMenu.classList.toggle('pointer-events-none');
-            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        // E-Commerce Local State
+        let cart = [];
+
+        // Dynamic Service Catalog Renderer
+        function renderCatalog(itemsToRender = services) {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = '';
+            
+            itemsToRender.forEach(item => {
+                const isSelected = cart.some(cItem => cItem.id === item.id);
+                grid.innerHTML += `
+                    <div class="card-service rounded-3xl overflow-hidden group flex flex-col h-full">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.5s]">
+                            <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md px-4 py-1.5 rounded-full border border-gold/20">
+                                <span class="text-gold font-bold text-sm">${item.price} Bs.</span>
+                            </div>
+                        </div>
+                        <div class="p-8 flex flex-col flex-1 justify-between">
+                            <div>
+                                <span class="text-xs text-gold uppercase tracking-[0.2em] font-semibold block mb-2">${item.category === 'sonido' ? 'Amplificación' : item.category === 'iluminacion' ? 'Iluminación' : 'Staff de Eventos'}</span>
+                                <h4 class="text-2xl font-bold mb-4 font-elegant text-white group-hover:text-gold-light transition-colors">${item.name}</h4>
+                                <p class="text-gray-400 leading-relaxed text-sm mb-6">${item.desc}</p>
+                            </div>
+                            <button onclick="addToCart(${item.id})" class="w-full btn-gold py-3.5 px-6 rounded-2xl font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+                                <i class="fas fa-cart-plus"></i>
+                                <span>Añadir a la Reserva</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
         }
 
-        menuToggle.addEventListener('click', toggleMenu);
-        closeMenu.addEventListener('click', toggleMenu);
-        navItems.forEach(item => item.addEventListener('click', toggleMenu));
-
-        // FAQ Accordion Logic
-        document.querySelectorAll('.faq-button').forEach(button => {
-            button.addEventListener('click', () => {
-                const faqContent = button.nextElementSibling;
-                button.classList.toggle('active');
-                faqContent.classList.toggle('open');
+        // Category Filter Controller
+        function filterCategory(category) {
+            document.querySelectorAll('.category-pill').forEach(btn => {
+                btn.classList.remove('active');
             });
-        });
+            event.currentTarget.classList.add('active');
 
-        // WhatsApp Form Logic
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
+            if (category === 'todos') {
+                renderCatalog(services);
+            } else {
+                const filtered = services.filter(item => item.category === category);
+                renderCatalog(filtered);
+            }
+        }
+
+        // Drawer Visual Controllers
+        function toggleCart(show) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (show) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        // Add Item Logic
+        function addToCart(id) {
+            const product = services.find(item => item.id === id);
+            const exists = cart.find(item => item.id === id);
+
+            if (exists) {
+                exists.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            renderCart();
+            updateCartBadges();
             
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
+            // Visual success feedback
+            toggleCart(true);
+        }
+
+        // Update Quantities
+        function updateQuantity(id, change) {
+            const item = cart.find(p => p.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(p => p.id !== id);
+                }
+                renderCart();
+                updateCartBadges();
+            }
+        }
+
+        // Remove Single Item
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            renderCart();
+            updateCartBadges();
+        }
+
+        // Clear Entire Cart
+        function clearCart() {
+            cart = [];
+            renderCart();
+            updateCartBadges();
+        }
+
+        // Dynamic badges counter updates
+        function updateCartBadges() {
+            const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+            const desktopBadge = document.getElementById('cart-badge');
+            const mobileBadge = document.getElementById('cart-badge-mobile');
+
+            if (totalItems > 0) {
+                desktopBadge.innerText = totalItems;
+                desktopBadge.classList.remove('scale-0');
+                desktopBadge.classList.add('scale-100');
+
+                mobileBadge.innerText = totalItems;
+                mobileBadge.classList.remove('scale-0');
+                mobileBadge.classList.add('scale-100');
+            } else {
+                desktopBadge.classList.add('scale-0');
+                desktopBadge.classList.remove('scale-100');
+                mobileBadge.classList.add('scale-0');
+                mobileBadge.classList.remove('scale-100');
+            }
+        }
+
+        // Dynamic Cart Drawer Renderer
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const footer = document.getElementById('cart-footer');
+            const totalEl = document.getElementById('cart-total');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-24 text-gray-500">
+                        <i class="fas fa-shopping-basket text-5xl mb-4 text-gold/30"></i>
+                        <p class="font-elegant text-lg text-white">Carrito de Reserva Vacío</p>
+                        <p class="text-xs mt-2 text-gray-400">Selecciona los servicios premium de nuestro catálogo.</p>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = '';
+            
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                container.innerHTML += `
+                    <div class="flex gap-4 p-4 bg-zinc-900 rounded-2xl border border-white/5 relative group transition-colors hover:border-gold/20">
+                        <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4 class="text-sm font-semibold text-white leading-tight">${item.name}</h4>
+                                <p class="text-xs text-gold font-bold mt-1">${item.price} Bs.</p>
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center space-x-2 bg-black/60 rounded-lg p-1 border border-white/5">
+                                    <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 flex items-center justify-center hover:bg-white/10 rounded text-gray-400 hover:text-white">-</button>
+                                    <span class="text-xs font-semibold px-2">${item.quantity}</span>
+                                    <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 flex items-center justify-center hover:bg-white/10 rounded text-gray-400 hover:text-white">+</button>
+                                </div>
+                                <span class="text-sm font-semibold text-white">${subtotal} Bs.</span>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="absolute top-4 right-4 text-gray-500 hover:text-red-400 transition-colors" aria-label="Eliminar del carrito">
+                            <i class="fas fa-trash-alt text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            totalEl.innerText = `${total} Bs.`;
+        }
+
+        // WhatsApp Checkout Message Encoder & Dispatcher
+        function checkoutWhatsApp() {
+            const clientName = document.getElementById('cart-client-name').value.trim();
+            const eventDate = document.getElementById('cart-event-date').value;
+            const clientPhone = document.getElementById('cart-client-phone').value.trim();
+
+            if (!clientName || !eventDate || !clientPhone) {
+                alert("Por favor, completa tu Nombre, la Fecha del Evento y tu Celular de contacto antes de continuar.");
+                return;
+            }
+
+            let message = `🦁 *EVENTOS GOLDEN LION - NUEVA SOLICITUD DE RESERVA* 🦁%0A`;
+            message += `--------------------------------------------------%0A`;
+            message += `👤 *Cliente:* ${clientName}%0A`;
+            message += `📅 *Fecha del Evento:* ${eventDate}%0A`;
+            message += `📞 *Teléfono:* ${clientPhone}%0A`;
+            message += `📍 *Dirección de Referencia:* Av. Santos Dumont, 8vo Anillo.%0A`;
+            message += `--------------------------------------------------%0A%0A`;
+            message += `📝 *Detalle del Servicio Cotizado:*%0A`;
+
+            let total = 0;
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                message += `• ${item.quantity}x _${item.name}_ - *Subtotal:* ${subtotal} Bs.%0A`;
+            });
+
+            message += `%0A--------------------------------------------------%0A`;
+            message += `💰 *Monto Estimado de Inversión:* ${total} Bs.%0A%0A`;
+            message += `_Por favor, confírmenme disponibilidad técnica para la fecha seleccionada._`;
+
             const phone = "59172625808"; 
-
-            const fullMessage = `🦁 *SOLICITUD DE COTIZACIÓN - GOLDEN LION*%0A%0A` +
-                              `👤 *Interesado:* ${name}%0A` +
-                              `📧 *Email:* ${email}%0A` +
-                              `📝 *Detalles del Evento:*%0A${message}%0A%0A` +
-                              `_Enviado desde el portal goldenlion.com_`;
-
-            const whatsappUrl = `https://wa.me/${phone}?text=${fullMessage}`;
+            const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
             window.open(whatsappUrl, '_blank');
-        });
+        }
 
         // Sticky Navbar background on scroll
         window.addEventListener('scroll', () => {
@@ -525,20 +810,57 @@
             }
         });
 
-        // Intersection Observer for animations
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('opacity-100', 'translate-y-0');
-                    entry.target.classList.remove('opacity-0', 'translate-y-10');
-                }
-            });
-        }, { threshold: 0.1 });
+        // Mobile Menu Toggle Logic
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navItems = document.querySelectorAll('.mobile-nav-item');
 
-        document.querySelectorAll('.card-service, #sobre-mi .flex, .faq-item').forEach(el => {
-            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
-            observer.observe(el);
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('opacity-0');
+            mobileMenu.classList.toggle('-translate-y-10');
+            mobileMenu.classList.toggle('pointer-events-none');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        menuToggle.addEventListener('click', toggleMobileMenu);
+        closeMenu.addEventListener('click', toggleMobileMenu);
+        navItems.forEach(item => item.addEventListener('click', toggleMobileMenu));
+
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqContent = button.nextElementSibling;
+                button.classList.toggle('active');
+                faqContent.classList.toggle('open');
+            });
         });
+
+        // WhatsApp Contact Form Logic (Fast Inquiry)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            const phone = "59172625808"; 
+
+            const fullMessage = `🦁 *CONSULTA DIRECTA - PORTAL WEB*%0A%0A` +
+                              `👤 *Interesado:* ${name}%0A` +
+                              `📧 *Email:* ${email}%0A` +
+                              `📝 *Detalles:*%0A${message}%0A%0A` +
+                              `_Enviado desde el portal de Eventos Golden Lion_`;
+
+            const whatsappUrl = `https://wa.me/${phone}?text=${fullMessage}`;
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // On Load initialization
+        window.onload = function() {
+            renderCatalog();
+            renderCart();
+            updateCartBadges();
+        };
     </script>
 </body>
 </html>
